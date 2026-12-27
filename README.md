@@ -59,7 +59,7 @@ telco_churn/
 ├── data/
 │   └── raw/
 │
-├── notebooks/
+├── src/
 │   ├── 01_preparacao.ipynb
 │   ├── 02_eda.ipynb
 │   ├── 03_modelagem.ipynb
