@@ -36,19 +36,19 @@ Foi utilizado o dataset **Telco Customer Churn**, disponibilizado pela IBM e dis
 
 As principais ferramentas utilizadas foram:
 
--   **Python:** linguagem de programação.
+-   **Python:** linguagem de programação
     
--   **Pandas e NumPy:** manipulação e análise dos dados.
+-   **Pandas e NumPy:** manipulação e análise dos dados
     
--   **Matplotlib e Seaborn:** visualização de dados.
+-   **Matplotlib e Seaborn:** visualização de dados
     
--   **SciPy e Statsmodels:** análises e testes estatísticos.
+-   **SciPy e Statsmodels:** análises e testes estatísticos
     
--   **Scikit-learn:** preparação dos dados, treinamento, validação e avaliação dos modelos.
+-   **Scikit-learn:** preparação dos dados, treinamento, validação e avaliação dos modelos
     
--   **Jupyter Notebook:** desenvolvimento e documentação das análises.
+-   **Jupyter Notebook:** desenvolvimento e documentação das análises
     
--   **Git e GitHub:** versionamento e disponibilização do projeto.
+-   **Git e GitHub:** versionamento e disponibilização do projeto
     
 
 ## Estrutura do projeto
@@ -89,15 +89,15 @@ Realização das transformações necessárias para utilização dos dados nos m
 
 Entre os procedimentos adotados:
 
--   Conversão de `TotalCharges` para formato numérico;
+-   Conversão de `TotalCharges` para formato numérico
     
--   Tratamento dos 11 valores ausentes identificados após a conversão;
+-   Tratamento dos 11 valores ausentes identificados após a conversão
     
--   Remoção da variável identificadora `customerID` do conjunto de preditores;
+-   Remoção da variável identificadora `customerID` do conjunto de preditores
     
--   Tratamento de variáveis categóricas e numéricas;
+-   Tratamento de variáveis categóricas e numéricas
     
--   Divisão estratificada entre treino e teste, com 80% dos dados para treino e 20% para teste.
+-   Divisão estratificada entre treino e teste, com 80% dos dados para treino e 20% para teste
     
 
 O pré-processamento foi implementado utilizando pipelines do Scikit-learn, incluindo imputação, padronização das variáveis numéricas e codificação das variáveis categóricas.
@@ -106,28 +106,28 @@ O pré-processamento foi implementado utilizando pipelines do Scikit-learn, incl
 
 Foram desenvolvidos e comparados três modelos de classificação:
 
--   Regressão Logística;
+-   Regressão Logística
     
--   Árvore de Decisão;
+-   Árvore de Decisão
     
--   Random Forest.
+-   Random Forest
     
 
 ### 5. Avaliação dos modelos
 
 A avaliação considerou as seguintes métricas:
 
--   Accuracy;
+-   Accuracy
     
--   Precision;
+-   Precision
     
--   Recall;
+-   Recall
     
--   F1-score;
+-   F1-score
     
--   ROC-AUC;
+-   ROC-AUC
     
--   PR-AUC.
+-   PR-AUC
     
 
 Além disso, foram analisadas as matrizes de confusão, os coeficientes da Regressão Logística, os odds ratios e a importância das variáveis por permutação no Random Forest.
@@ -136,43 +136,72 @@ Também foi investigado o efeito de diferentes limiares de classificação sobre
 
 ## Resultados
 
-
 O Random Forest apresentou o melhor desempenho geral entre os modelos avaliados, embora tenha apresentado resultados próximos aos da Regressão Logística.
+
+| Modelo | Precision | Recall | F1-score | ROC-AUC | PR-AUC |
+|--------| ----------|--------|----------|---------|--------|
+| Regressão Logística |	0,51 | 0,79 | 0,62 | 0,842 | 0,634  |
+| Árvore de Decisão | 0,50 | 0,81 | 0,61 | 0,830 | 0,601    |
+| Random Forest | 0,53 | 0,80 | 0,63 | 0,846 | 0,655        |
 
 Por esse motivo, foi mantido como principal candidato para a identificação de clientes com maior probabilidade estimada de churn, enquanto a Regressão Logística foi considerada uma referência importante pela facilidade de interpretação.
 
+### Avaliação Final do Random Forest
 
-### Principais variáveis identificadas
+Com o limiar de classificação de 0,50, o modelo apresentou:
+
+- Accuracy: 76%
+
+- Precision: 53%
+
+- Recall: 80%
+
+- F1-score: 63%
+
+- ROC-AUC: 0,846
+
+- PR-AUC: 0,655
+
+O modelo identificou 298 dos 374 clientes que efetivamente cancelaram o serviço no conjunto de teste, deixando de identificar 76 cancelamentos.
+
+
+### Principais Variáveis Identificadas
 
 A análise dos coeficientes da Regressão Logística e da importância por permutação do Random Forest destacou principalmente:
 
-1.  `tenure`.
+1.  `tenure`
     
-2.  `InternetService`.
+2.  `InternetService`
     
-3.  `Contract`.
+3.  `Contract`
     
-4.  `TotalCharges`.
+4.  `TotalCharges`
     
 
 Essas variáveis apresentaram contribuições relevantes para a identificação do churn, reforçando os padrões observados durante a análise exploratória.
-    
+
+### Observações
+
+É importante destacar limitações da nossa análise:
+- o conjunto de dados oferece um retrato do comportamento de clientes sem um histórico de como estas variaram no tempo, o que limita a possibilidade de predição com base nestas informações.
+- apesar dos bons resultados, nosso modelo apresentou uma taxa considerável de falsos positivos, o que poderia acarretar custos ao adota-lo num negócio real.
+- por último e não menos importate, correlação não significa causalidade, os fatores encontrados não necessariamente são as fontes ou causas reais do churn.    
 
 ## Como executar o projeto
 
 ### Pré-requisitos
 
--   Python 3.10 ou superior;
+-   Python 3.14.11 ou superior
     
--   Git;
+-   Git
     
--   Jupyter Notebook ou JupyterLab.
+-   Jupyter Notebook ou JupyterLab
     
 
 ### 1. Clonar o repositório
 
 ```
-git clone URL_DO_REPOSITORIO
+git clone https://github.com/bvrner/telco_churn
 cd telco_churn
 ```
 
